@@ -1,0 +1,90 @@
+# YOLO12-SOSA-Dual: dual-class red palm weevil detection (V2 backbone + neck).
+#
+# Classes (YOLO box labels):
+#   0 — weevil_insect       visible adult/larva on palm tissue
+#   1 — infestation_damage  visible damage signs (frass, wilting, tunnels, crown injury)
+#
+# Architecture (same as yolo12_sosa_v2.yaml):
+#   1. CBAM at pyramid levels — channel + spatial attention in cluttered palm canopy.
+#   2. SPD-Conv downsampling — preserves fine detail for small insects and subtle damage.
+#   3. BiFPNWFF2 FPN/PAN fusion — weighted multi-scale fusion before each detect branch.
+#   4. Detect on P2–P5 (strides 4/8/16/32) — tiny weevils + broader damage regions.
+#
+# Backbone feature outputs:
+#   P2 = layer 2  (stride-4,  160×160 at imgsz=640)
+#   P3 = layer 5  (stride-8,   80×80)   after CBAM
+#   P4 = layer 8  (stride-16,  40×40)   after CBAM
+#   P5 = layer 11 (stride-32,  20×20)   after CBAM
+#
+# Detect inputs: [22, 26, 30, 34]  →  P2, P3, P4, P5 neck outputs
+#
+# Requires register_custom_modules() before YOLO(...) (CBAM, SPDConv, BiFPNWFF2, ECA, …).
+
+nc: 2  # weevil_insect, infestation_damage
+names:
+  0: weevil_insect
+  1: infestation_damage
+scale: n
+scales:
+  n: [0.5, 0.25, 1024]
+  s: [0.5, 0.5, 1024]
+  m: [0.5, 1.0, 512]
+  l: [1.0, 1.0, 512]
+  x: [1.0, 1.5, 512]
+
+backbone:
+  # ── Layer 0: stem ──
+  - [-1, 1, Conv, [64, 3, 2]]             # 0
+  # ── Layer 1: downsample stride-4 ──
+  - [-1, 1, Conv, [128, 3, 2]]            # 1
+  # ── Layer 2: P2 block (stride-4) ──
+  - [-1, 2, C3k2, [256, false, 0.25]]     # 2  ← P2
+  # ── Layer 3: SPD-Conv downsample → stride-8 ──
+  - [-1, 1, SPDConv, [256]]               # 3
+  # ── Layer 4: P3 block ──
+  - [-1, 2, C3k2, [512, false, 0.25]]     # 4
+  # ── Layer 5: CBAM → P3 output (stride-8) ──
+  - [-1, 1, CBAM, []]                     # 5  ← P3
+  # ── Layer 6: SPD-Conv downsample → stride-16 ──
+  - [-1, 1, SPDConv, [512]]               # 6
+  # ── Layer 7: P4 block ──
+  - [-1, 4, A2C2f, [512, true, 4]]        # 7
+  # ── Layer 8: CBAM → P4 output (stride-16) ──
+  - [-1, 1, CBAM, []]                     # 8  ← P4
+  # ── Layer 9: SPD-Conv downsample → stride-32 ──
+  - [-1, 1, SPDConv, [1024]]              # 9
+  # ── Layer 10: P5 block ──
+  - [-1, 4, A2C2f, [1024, true, 1]]       # 10
+  # ── Layer 11: CBAM → P5 output (stride-32) ──
+  - [-1, 1, CBAM, []]                     # 11 ← P5
+
+head:
+  # ═══ Top-down (FPN) path ═══════════════════════════════════════════
+  - [-1, 1, nn.Upsample, [None, 2, nearest]]        # 12
+  - [[-1, 8], 1, BiFPNWFF2, [512]]                  # 13  fuse P5↑ + P4
+  - [-1, 2, A2C2f, [512, false, -1]]                # 14
+  - [-1, 1, nn.Upsample, [None, 2, nearest]]        # 15
+  - [[-1, 5], 1, BiFPNWFF2, [256]]                  # 16  fuse + P3
+  - [-1, 2, A2C2f, [256, false, -1]]                # 17
+  - [-1, 1, CBAM, []]                               # 18  → N3 feature
+  - [-1, 1, nn.Upsample, [None, 2, nearest]]        # 19
+  - [[-1, 2], 1, BiFPNWFF2, [128]]                  # 20  fuse + P2
+  - [-1, 2, C3k2, [128, false]]                     # 21
+  - [-1, 1, CBAM, []]                               # 22  → P2 out (stride-4)
+
+  # ═══ Bottom-up (PAN) path ══════════════════════════════════════════
+  - [-1, 1, SPDConv, [128]]                         # 23  downsample N2
+  - [[-1, 18], 1, BiFPNWFF2, [256]]                 # 24  fuse + N3
+  - [-1, 2, A2C2f, [256, false, -1]]                # 25
+  - [-1, 1, CBAM, []]                               # 26  → P3 out (stride-8)
+  - [-1, 1, SPDConv, [256]]                         # 27  downsample N3
+  - [[-1, 14], 1, BiFPNWFF2, [512]]                 # 28  fuse + N4
+  - [-1, 2, A2C2f, [512, false, -1]]                # 29
+  - [-1, 1, CBAM, []]                               # 30  → P4 out (stride-16)
+  - [-1, 1, SPDConv, [512]]                         # 31  downsample N4
+  - [[-1, 11], 1, BiFPNWFF2, [1024]]                # 32  fuse + P5
+  - [-1, 2, C3k2, [1024, true]]                     # 33
+  - [-1, 1, CBAM, []]                               # 34  → P5 out (stride-32)
+
+  # ═══ Detect (4 scales: P2, P3, P4, P5) — 2 classes per scale ═══════
+  - [[22, 26, 30, 34], 1, Detect, [nc]]             # 35

@@ -1,0 +1,24 @@
+# Core — YOLO12 is provided by Ultralytics (includes training, loss: CIoU, DFL, cls)
+ultralytics>=8.3.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Data & I/O
+opencv-python>=4.8.0
+PyYAML>=6.0
+numpy>=1.24.0
+pillow>=10.0.0
+tqdm>=4.65.0
+
+# Optional: faster training / visualization
+matplotlib>=3.7.0
+pandas>=2.0.0
+
+# Optional: TensorBoard logging (Ultralytics supports it)
+tensorboard>=2.14.0
+
+# Optional: download Roboflow Universe datasets (RPW / YOLO exports)
+roboflow>=1.3.0
+
+# SAHI for smart slicing inference on large images
+sahi>=0.11.0

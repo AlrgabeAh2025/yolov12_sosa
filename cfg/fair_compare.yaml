@@ -1,0 +1,37 @@
+# إعدادات تدريب موحّدة للمقارنة العادلة بين YOLOv12 الأساسي و YOLOv12-SOSA
+# Fair comparison — same hyperparameters, matched model scale (n/s/m/l/x)
+
+scale: n
+
+# Single-class (legacy fair compare)
+data: merged_weevil_dataset/data.yaml
+
+# Dual-class RPW (weevil_insect + infestation_damage) — used by train_fair_*_dual.py
+dual_data: merged_rpw_dual_dataset/data.yaml
+
+project: runs/detect/fair_compare
+
+# قوالب أسماء التشغيل (يُستبدل {scale} تلقائياً)
+run_name_base: fair_base_{scale}
+run_name_sosa: fair_sosa_{scale}
+run_name_base_dual: fair_base_dual_{scale}
+run_name_sosa_dual: fair_sosa_dual_{scale}
+
+train:
+  epochs: 100
+  imgsz: 640
+  # RTX 3060 12GB: SOSA + mosaic @640 needs batch ≤8; use same value for base (fair compare)
+  batch: 8
+  device: auto
+  # Windows + mosaic: workers>0 duplicates RAM per process → MemoryError after many epochs
+  workers: 0
+  patience: 50
+  seed: 0
+  cache: false
+  pretrained: true
+  plots: true
+  val: true
+  exist_ok: true
+  resume: false
+  amp: true
+  close_mosaic: 10

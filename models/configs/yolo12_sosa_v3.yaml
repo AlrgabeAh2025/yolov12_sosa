@@ -1,0 +1,60 @@
+# YOLO12-SOSA-V3: Research-grade architecture for red palm weevil detection.
+#
+# Integrates proven improvements from published YOLOv12 research papers.
+# Requires register_custom_modules() before loading.
+
+nc: 1
+scale: n
+scales:
+  n: [0.5, 0.25, 1024]
+  s: [0.5, 0.5, 1024]
+  m: [0.5, 1.0, 512]
+  l: [1.0, 1.0, 512]
+  x: [1.0, 1.5, 512]
+
+backbone:
+  - [-1, 1, Conv, [64, 3, 2]]             # 0
+  - [-1, 1, Conv, [128, 3, 2]]            # 1
+  - [-1, 2, C3k2, [256, false, 0.25]]     # 2  P2
+  - [-1, 1, SPDConv, [256]]               # 3
+  - [-1, 2, C3k2, [512, false, 0.25]]     # 4
+  - [-1, 1, CBAM, []]                     # 5  P3
+  - [-1, 1, SPDConv, [512]]               # 6
+  - [-1, 4, A2C2f, [512, true, 4]]        # 7
+  - [-1, 1, CBAM, []]                     # 8  P4
+  - [-1, 1, SPDConv, [1024]]              # 9
+  - [-1, 4, A2C2f, [1024, true, 1]]       # 10
+  - [-1, 1, CBAM, []]                     # 11 P5
+
+head:
+  # Top-down
+  - [-1, 1, nn.Upsample, [None, 2, nearest]]   # 12
+  - [[-1, 8], 1, DASI, [512]]                  # 13
+  - [-1, 2, A2C2f, [512, false, -1]]           # 14
+  - [-1, 1, nn.Upsample, [None, 2, nearest]]   # 15
+  - [[-1, 5], 1, DASI, [256]]                  # 16
+  - [-1, 2, A2C2f, [256, false, -1]]           # 17
+  - [-1, 1, CBAM, []]                          # 18
+  - [-1, 1, nn.Upsample, [None, 2, nearest]]   # 19
+  - [[-1, 2], 1, DASI, [128]]                  # 20
+  - [-1, 2, C3k2, [128, false]]                # 21
+  - [-1, 1, CBAM, []]                          # 22
+  - [-1, 1, RMF, [128]]                        # 23  P2 out
+  # Bottom-up
+  - [-1, 1, SPDConv, [128]]                    # 24
+  - [[-1, 18], 1, DASI, [256]]                 # 25
+  - [-1, 2, A2C2f, [256, false, -1]]           # 26
+  - [-1, 1, CBAM, []]                          # 27
+  - [-1, 1, RMF, [256]]                        # 28  P3 out
+  - [-1, 1, SPDConv, [256]]                    # 29
+  - [[-1, 14], 1, DASI, [512]]                 # 30
+  - [-1, 2, A2C2f, [512, false, -1]]           # 31
+  - [-1, 1, CBAM, []]                          # 32
+  - [-1, 1, RMF, [512]]                        # 33  P4 out
+  - [-1, 1, SPDConv, [512]]                    # 34
+  - [[-1, 11], 1, DASI, [1024]]                # 35
+  - [-1, 2, C3k2, [1024, true]]                # 36
+  - [-1, 1, CBAM, []]                          # 37
+  - [-1, 1, RMF, [1024]]                       # 38  P5 out
+  # Detect
+  - [[23, 28, 33, 38], 1, Detect, [nc]]        # 39

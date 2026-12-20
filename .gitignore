@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+yolov12_sosa.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtualenvs and local wheels
+.venv/
+.venv-dml/
+.wheels/
+.wheel_cache/
+venv/
+
+# Local training outputs
+runs/
+scripts/runs/
+
+# Dataset caches and bulky raw archives
+*.cache
+*.rar
+*.zip
+data/infestation_damage/_raw/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*
