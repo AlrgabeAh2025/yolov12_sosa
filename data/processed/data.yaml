@@ -1,0 +1,18 @@
+path: B:\myProjects\yolov12_sosa\merged_weevil_dataset
+train: train/images
+val: valid/images
+test: test/images
+nc: 1
+names:
+- red_palm_weevil
+merged_from:
+- name: red-palm-weevil-1
+  path: B:\myProjects\yolov12_sosa\red-palm-weevil-1
+  original_classes:
+  - rpw
+- name: Red-weevil-classification--1
+  path: B:\myProjects\yolov12_sosa\Red-weevil-classification--1
+  original_classes:
+  - Red-palm-weevil
+  - object
+  - undefined
