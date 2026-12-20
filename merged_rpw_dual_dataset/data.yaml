@@ -1,0 +1,54 @@
+path: .
+train: train/images
+val: valid/images
+nc: 2
+names:
+- weevil_insect
+- infestation_damage
+merged_from:
+- role: weevil_insect
+  class_id: 0
+  name: horticulture.v1i.yolov12
+  path: B:\myProjects\yolov12_sosa\horticulture.v1i.yolov12
+  original_classes:
+  - Rhinoceros-beetle
+  - insects
+  rpw_classes: []
+- role: weevil_insect
+  class_id: 0
+  name: red palm dataset
+  path: B:\myProjects\yolov12_sosa\red palm dataset
+  original_classes:
+  - red_palm_weevil
+  rpw_classes:
+  - red_palm_weevil
+- role: weevil_insect
+  class_id: 0
+  name: Red weevil classification.v4i.yolov12
+  path: B:\myProjects\yolov12_sosa\Red weevil classification.v4i.yolov12
+  original_classes:
+  - Red-palm-weevil
+  - Rhino-beetle
+  - undefined
+  rpw_classes:
+  - Red-palm-weevil
+- role: weevil_insect
+  class_id: 0
+  name: Redweevil.v5i.yolov12
+  path: B:\myProjects\yolov12_sosa\Redweevil.v5i.yolov12
+  original_classes:
+  - Adult
+  - Cocoon
+  - Larva
+  - Pupa
+  rpw_classes: []
+classes:
+  '0': weevil_insect - visible red palm weevil body
+  '1': infestation_damage - visible palm damage signs (see docs/DUAL_LABELING.md)
+test: test/images
+damage_source:
+  role: infestation_damage
+  class_id: 1
+  name: infestation_damage
+  path: B:\myProjects\yolov12_sosa\data\infestation_damage
+  note: All boxes remapped to class 1
