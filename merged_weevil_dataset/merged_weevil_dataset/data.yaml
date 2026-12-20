@@ -1,0 +1,49 @@
+path: B:\myProjects\yolov12_sosa\merged_weevil_dataset
+train: train/images
+val: valid/images
+nc: 1
+names:
+- red_palm_weevil
+merged_from:
+- name: DATE-PALM-INSECTS-1
+  path: B:\myProjects\yolov12_sosa\DATE-PALM-INSECTS-1
+  original_classes:
+  - DB
+  - OE
+  - RF
+  rpw_classes:
+  - RF
+- name: Red palm weevil.v1i.yolov12
+  path: B:\myProjects\yolov12_sosa\Red palm weevil.v1i.yolov12
+  original_classes:
+  - Red Palm Weevil
+  rpw_classes:
+  - Red Palm Weevil
+- name: red-palm-weevil-1
+  path: B:\myProjects\yolov12_sosa\red-palm-weevil-1
+  original_classes:
+  - rpw
+  rpw_classes:
+  - rpw
+- name: Red-weevil-classification--1
+  path: B:\myProjects\yolov12_sosa\Red-weevil-classification--1
+  original_classes:
+  - Red-palm-weevil
+  - object
+  - undefined
+  rpw_classes:
+  - Red-palm-weevil
+- name: RPW-detection-1
+  path: B:\myProjects\yolov12_sosa\RPW-detection-1
+  original_classes:
+  - Red-palm-weevil
+  rpw_classes:
+  - Red-palm-weevil
+- name: rpw2-1
+  path: B:\myProjects\yolov12_sosa\rpw2-1
+  original_classes:
+  - Red-Palm-Weevil-Present
+  rpw_classes:
+  - Red-Palm-Weevil-Present
+filter: red_palm_weevil_only (RF/rpw/weevil aliases)
+test: test/images
