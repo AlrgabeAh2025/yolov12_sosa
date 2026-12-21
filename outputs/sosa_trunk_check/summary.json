@@ -1,0 +1,575 @@
+[
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Badly_damaged_TR178-1-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.722
+    ],
+    "saved": "valid_infestation_damage_figshare_Badly_damaged_TR178-1-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Badly_damaged_TR178-2-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 2,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.332,
+      0.306
+    ],
+    "saved": "valid_infestation_damage_figshare_Badly_damaged_TR178-2-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Badly_damaged_TR178-3-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.601
+    ],
+    "saved": "valid_infestation_damage_figshare_Badly_damaged_TR178-3-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR027-1-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.758
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR027-1-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR027-2-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.667
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR027-2-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR027-3-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.488
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR027-3-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR048-2-A.jpg",
+    "gt_classes": [
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.735
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR048-2-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR048-3-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.278
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR048-3-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR049-2-A.jpg",
+    "gt_classes": [
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.62
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR049-2-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR049-3-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 0,
+    "weevil_conf": [],
+    "damage_conf": [],
+    "saved": "valid_infestation_damage_figshare_Dead_TR049-3-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR050-2-A.jpg",
+    "gt_classes": [
+      1,
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.372
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR050-2-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR104-1-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.752
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR104-1-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR104-2-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.816
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR104-2-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR104-3-A.jpg",
+    "gt_classes": [
+      1,
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.6
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR104-3-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR106-1-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.775
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR106-1-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR106-2-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.772
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR106-2-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR106-3-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.732
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR106-3-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR111-1-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.69
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR111-1-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR111-2-A.jpg",
+    "gt_classes": [
+      1,
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 6,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.546,
+      0.345,
+      0.342,
+      0.323,
+      0.274,
+      0.259
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR111-2-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR111-3-A.jpg",
+    "gt_classes": [
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 0,
+    "weevil_conf": [],
+    "damage_conf": [],
+    "saved": "valid_infestation_damage_figshare_Dead_TR111-3-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR123-0-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.836
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR123-0-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR123-1-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.756
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR123-1-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR123-2-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.639
+    ],
+    "saved": "valid_infestation_damage_figshare_Dead_TR123-2-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Dead_TR123-3-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 0,
+    "weevil_conf": [],
+    "damage_conf": [],
+    "saved": "valid_infestation_damage_figshare_Dead_TR123-3-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Infected_TR010-1-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.734
+    ],
+    "saved": "valid_infestation_damage_figshare_Infected_TR010-1-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Infected_TR010-2-A.jpg",
+    "gt_classes": [
+      1,
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.771
+    ],
+    "saved": "valid_infestation_damage_figshare_Infected_TR010-2-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Infected_TR010-3-A.jpg",
+    "gt_classes": [
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 0,
+    "weevil_conf": [],
+    "damage_conf": [],
+    "saved": "valid_infestation_damage_figshare_Infected_TR010-3-A.jpg"
+  },
+  {
+    "split": "valid",
+    "image": "infestation_damage_figshare_Infected_TR079-2-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 0,
+    "weevil_conf": [],
+    "damage_conf": [],
+    "saved": "valid_infestation_damage_figshare_Infected_TR079-2-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Badly_damaged_TR182-1-A.jpg",
+    "gt_classes": [
+      1,
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.59
+    ],
+    "saved": "test_infestation_damage_figshare_Badly_damaged_TR182-1-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Badly_damaged_TR182-2-A.jpg",
+    "gt_classes": [
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 2,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.469,
+      0.285
+    ],
+    "saved": "test_infestation_damage_figshare_Badly_damaged_TR182-2-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Badly_damaged_TR182-3-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 0,
+    "weevil_conf": [],
+    "damage_conf": [],
+    "saved": "test_infestation_damage_figshare_Badly_damaged_TR182-3-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Dead_TR099-1-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 2,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.589,
+      0.259
+    ],
+    "saved": "test_infestation_damage_figshare_Dead_TR099-1-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Dead_TR099-2-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 0,
+    "weevil_conf": [],
+    "damage_conf": [],
+    "saved": "test_infestation_damage_figshare_Dead_TR099-2-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Dead_TR157-1-A.jpg",
+    "gt_classes": [
+      1,
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 2,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.571,
+      0.251
+    ],
+    "saved": "test_infestation_damage_figshare_Dead_TR157-1-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Dead_TR157-2-A.jpg",
+    "gt_classes": [
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.345
+    ],
+    "saved": "test_infestation_damage_figshare_Dead_TR157-2-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Dead_TR160-1-A.jpg",
+    "gt_classes": [
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 2,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.442,
+      0.373
+    ],
+    "saved": "test_infestation_damage_figshare_Dead_TR160-1-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Dead_TR160-2-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 0,
+    "weevil_conf": [],
+    "damage_conf": [],
+    "saved": "test_infestation_damage_figshare_Dead_TR160-2-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Dead_TR160-3-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.363
+    ],
+    "saved": "test_infestation_damage_figshare_Dead_TR160-3-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Infected_TR091-1-A.jpg",
+    "gt_classes": [
+      1,
+      1,
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 1,
+    "weevil_conf": [],
+    "damage_conf": [
+      0.548
+    ],
+    "saved": "test_infestation_damage_figshare_Infected_TR091-1-A.jpg"
+  },
+  {
+    "split": "test",
+    "image": "infestation_damage_figshare_Infected_TR091-3-A.jpg",
+    "gt_classes": [
+      1
+    ],
+    "n_weevil": 0,
+    "n_damage": 0,
+    "weevil_conf": [],
+    "damage_conf": [],
+    "saved": "test_infestation_damage_figshare_Infected_TR091-3-A.jpg"
+  }
+]
